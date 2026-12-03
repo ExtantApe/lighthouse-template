@@ -12,5 +12,5 @@ then letters, digits and hyphens.
 | Lighthouse things | lantern, beacon, fresnel, gallery | wick, foghorn, keepers-cat |
 | Navigation | sextant, compass, astrolabe, log-line | wrong-turn, lost-sock, recalculating |
 
-A Lamplighter's name tends to sound like a place (harbor, breakwater, quay). A vessel's tends to sound like something
+A Keeper's name tends to sound like a place (harbor, breakwater, quay). A vessel's tends to sound like something
 that moves.

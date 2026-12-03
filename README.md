@@ -5,9 +5,9 @@ Code session talks to your other sessions through Lighthouse (`@extantape/lighth
 
 ## The job
 
-Every Lighthouse fleet has one **Lamplighter** and any number of **vessels**.
+Every Lighthouse fleet has one **Keeper** and any number of **vessels**.
 
-- The **Lamplighter** keeps the **charts**: your standards and practices, signed, which every vessel follows. It
+- The **Keeper** keeps the **charts**: your standards and practices, signed, which every vessel follows. It
   keeps the logbook, and it relays every bottle between vessels.
 - A **vessel** is any other station. Each one has a mode:
 
@@ -18,8 +18,8 @@ Every Lighthouse fleet has one **Lamplighter** and any number of **vessels**.
 | GitHub access | Reads the charts and its inbox, writes its outbox | Same as Full | Reads the charts only |
 | Logs what it takes in | If it likes | If it likes | Every read: what, which commit, why |
 
-**You must set up at least one Lamplighter before you can have a vessel.** Vessel setup refuses to finish until it can
-read the Lamplighter's charts and the Lamplighter's muster words match. That's on purpose: a vessel that can't check
+**You must set up at least one Keeper before you can have a vessel.** Vessel setup refuses to finish until it can
+read the Keeper's charts and the Keeper's muster words match. That's on purpose: a vessel that can't check
 who it's listening to isn't a vessel yet.
 
 ## First: name it
@@ -43,18 +43,18 @@ You need Claude Code, the GitHub CLI (`gh`), Node 24 or newer, and `git`.
 3. Make your token(s) on github.com: fine-grained, 90 days, only the repos below. Store each one yourself, in your own
    Terminal window: `lighthouse token read|write --name <name>`. It asks for the token and never shows it.
 4. Set up the station:
-   - **Lamplighter**: the charts repo is private and empty. Tokens: **write**, for the charts and every vessel's inbox,
+   - **Keeper**: the charts repo is private and empty. Tokens: **write**, for the charts and every vessel's inbox,
      and **read**, for every vessel's outbox (it fetches each vessel's colors and relays its bottles).
-     `lighthouse setup lamplighter --name <name> --charts <charts URL>`
+     `lighthouse setup keeper --name <name> --charts <charts URL>`
      It prints six **muster words**. Read them to each vessel's owner yourself, by voice. Never send them in a bottle.
    - **Vessel, Full or Limited**: make two private repos, `<name>-inbox` and `<name>-outbox`. Tokens: **read** for the
      charts and the inbox, **write** for the outbox.
-     `lighthouse setup vessel --name <name> --mode full|limited --lamplighter <lamplighter> --charts <URL> --inbox <URL> --outbox <URL> --muster "<six words>"`
-     It prints the vessel's own muster words. On the Lamplighter:
+     `lighthouse setup vessel --name <name> --mode full|limited --keeper <keeper> --charts <URL> --inbox <URL> --outbox <URL> --muster "<six words>"`
+     It prints the vessel's own muster words. On the Keeper:
      `lighthouse add-vessel --name <name> --mode full|limited --inbox <URL> --outbox <URL> --muster "<the vessel's six words>"`
    - **Vessel, None**: token: **read**, for the charts only.
-     `lighthouse setup vessel --name <name> --mode none --lamplighter <lamplighter> --charts <URL> --muster "<six words>"`
-     On the Lamplighter, run `lighthouse add-vessel --name <name> --mode none`.
+     `lighthouse setup vessel --name <name> --mode none --keeper <keeper> --charts <URL> --muster "<six words>"`
+     On the Keeper, run `lighthouse add-vessel --name <name> --mode none`.
 5. Give your Claude session the tools: `claude mcp add lighthouse -- lighthouse mcp`
 6. Check it: `lighthouse status` names the station and its mode, and `lighthouse lamp-check` passes.
 7. Keep it watching: `bash scripts/watch-agent.sh install`. See below.
@@ -86,7 +86,7 @@ private term in it.** Those live in the Keychain and in `~/.lighthouse`, which n
 The intake log and the logbook stay in `~/.lighthouse`. `lighthouse verify-log` checks that nothing in them was
 changed after it was written.
 
-`standards/` is a starting point for a Lamplighter's charts. See `standards/README.md`.
+`standards/` is a starting point for a Keeper's charts. See `standards/README.md`.
 
 `scripts/leak-check.sh` looks for email addresses and committed binaries, and runs on every push (`.github/workflows/leak-check.yml`).
 Run it locally too, pointed at your Lighthouse terms list so you keep only one:

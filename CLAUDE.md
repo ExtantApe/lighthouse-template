@@ -13,8 +13,8 @@ You're helping someone set up this machine as a Lighthouse station. Follow `READ
 - **Name first.** Ask what to call this station. If they'd like ideas, ask for a theme, or offer some from
   `naming/themes.md`, and suggest four or five names, at least one of them funny. They choose. Check it matches
   `^[a-z][a-z0-9-]{1,31}$` (a lowercase letter first).
-- **Lamplighter before vessels.** If they want a vessel and no Lamplighter exists yet, stop and explain. Offer to set
-  this machine up as the Lamplighter instead.
+- **Keeper before vessels.** If they want a vessel and no Keeper exists yet, stop and explain. Offer to set
+  this machine up as the Keeper instead.
 - **Ask the mode, and explain it.** Full and Limited cast and pick up bottles (Limited: 500 characters, plain text).
   None reads the charts only and logs every intake. A work machine is usually None: it works in the open, over plain
   HTTPS, and sends nothing back.

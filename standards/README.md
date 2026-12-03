@@ -1,6 +1,6 @@
 # Standards
 
-This folder is a starting point for a Lamplighter's charts. The charts are the standards and practices every vessel
+This folder is a starting point for a Keeper's charts. The charts are the standards and practices every vessel
 follows. Write each one as its own page here, then publish it with:
 
 ```bash
