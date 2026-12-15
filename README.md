@@ -92,3 +92,15 @@ changed after it was written.
 Run it locally too, pointed at your Lighthouse terms list so you keep only one:
 `LEAK_PRIVATE_TERMS=~/.lighthouse/private-terms.txt bash scripts/leak-check.sh`. It then prints the names of any files
 with a private term in them (never the term), so keep private terms out of file names too.
+
+## License
+
+MIT. Copyright (c) 2026 EXTANT APE. See [LICENSE](LICENSE). Sites made from this template are yours to license as you like.
+
+### What this means for you
+
+A plain summary, not the license itself. The LICENSE file is what counts.
+
+- **Anyone, businesses included:** use it, change it, share it or sell it, in open or closed projects, free.
+- **The one rule:** keep the copyright notice and the LICENSE text with any copy you share.
+- **No warranty:** it comes as is.
